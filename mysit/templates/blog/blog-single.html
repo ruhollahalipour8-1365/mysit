@@ -1,4 +1,4 @@
-{%load static %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="zxx" class="no-js">
 
@@ -62,12 +62,12 @@
 				</div>
 				<nav id="nav-menu-container">
 					<ul class="nav-menu">
-						<li><a href="index.html">Home</a></li>
-						<li><a href="about.html">About</a></li>
+						<li><a href="{% url 'websit:index' %}">Home</a></li>
+						<li><a href="{% url 'websit:about' %}">About</a></li>
 						<li class="menu-has-children"><a href="">Blog</a>
 							<ul>
-								<li><a href="blog-home.html">Blog Home</a></li>
-								<li><a href="blog-single.html">Blog Single</a></li>
+								<li><a href="{% url 'blog:index' %}">Blog Home</a></li>
+								<li><a href="{% url 'blog:single' %}">Blog Single</a></li>
 							</ul>
 						</li>
 						<li class="menu-has-children"><a href="">Pages</a>
@@ -142,11 +142,9 @@
 							</div>
 						</div>
 						<div class="col-lg-9 col-md-9">
-							<h3 class="mt-20 mb-20">Astronomy Binoculars A Great Alternative</h3>
+							<h3 class="mt-20 mb-20">{{post.title}}</h3>
 							<p class="excert">
-								MCSE boot camps have its supporters and its detractors. Some people do not understand
-								why you should have to spend money on boot camp when you can get the MCSE study
-								materials yourself at a fraction.
+								{{post.content}}
 							</p>
 							<p>
 								Boot camps have its supporters and its detractors. Some people do not understand why you
