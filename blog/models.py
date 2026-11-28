@@ -15,11 +15,6 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
-
-    def __str__(self):
-        return self.name
-
-
 class Tag(models.Model):
     name = models.CharField(max_length=255)
     slug = models.CharField(max_length=100, unique=True)
@@ -34,8 +29,8 @@ class Post(models.Model):
     content = models.TextField()
     # اگر مدل User پیش‌فرض جنگو را استفاده می‌کنید:
     author = models.ForeignKey(User, on_delete=models.CASCADE)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
-    image = models.CharField(max_length=100, blank=True, null=True)
+    category = models.ManyToManyField(Category)
+    image = models.ImageField(upload_to='blog/',default='blog/default.jpg', blank=True, null=True)
     status = models.BooleanField(default=True)
     counted_views = models.IntegerField(default=0)
     

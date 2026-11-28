@@ -79,6 +79,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+                'OPTIONS': {
+            'timeout': 20,  # ۲۰ ثانیه صبر میکند تا قفل آزاد شود
+        },
     }
 }
 
@@ -122,8 +125,8 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 #STATIC_URL = 'static/'
 #STATIC_ROOT = BASE_DIR/'static/'
 
-MEDIA_URL = 'media/'
-MEDIA = BASE_DIR/'media'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
