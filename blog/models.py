@@ -58,4 +58,4 @@ class Contact(models.Model):
     class Meta:
         ordering = ['created_date']
     def __str__(self):
-        return self.name
+        return self.name 
