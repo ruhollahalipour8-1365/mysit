@@ -1,19 +1,33 @@
 {% load blog_tags %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <p>test1</p>
 </head>
+
 <body>
 
     <h1>{% hello %} </h1>
     <h2>test:{% posts as totalposts %}</h2>
     {% for post in totalposts %}
-        <p>{{post.content|snippet}}</p>
+    <p>{{post.content|snippet}}</p>
     {% endfor %}
-    
+    <form action="{% url 'websit:test' %}" method="post">
+        {% csrf_token %}
+        <label>name :</label>
+        <input name="name" type="text"><br>
+        <label>emali :</label>
+        <input name="emali" type="emali"><br>
+        <label>suject:</label>
+        <input name="suject" type="text"><br>
+        <label>message:</label>
+        <input name="message" type="text"><br>
+        <button type="submit"> submit</button>
+    </form>
 </body>
-</html>  
+
+</html>
