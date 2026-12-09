@@ -18,14 +18,7 @@
     {% endfor %}
     <form action="{% url 'websit:test' %}" method="post">
         {% csrf_token %}
-        <label>name :</label>
-        <input name="name" type="text"><br>
-        <label>emali :</label>
-        <input name="emali" type="emali"><br>
-        <label>suject:</label>
-        <input name="suject" type="text"><br>
-        <label>message:</label>
-        <input name="message" type="text"><br>
+        {{form.as_p}}
         <button type="submit"> submit</button>
     </form>
 </body>
