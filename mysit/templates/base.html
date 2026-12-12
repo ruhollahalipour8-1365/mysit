@@ -101,6 +101,24 @@
         </div>
     </section>
     <!-- End banner Area -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+            role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(function(){
+            window.location.href = "{% url 'websit:index' %}";
+        }, 10000); // 3000 میلی‌ثانیه = 3 ثانیه
+    </script>
+    {% endif %}
     {% block content %}
     {% endblock %}
     <!-- start footer Area -->
@@ -150,14 +168,13 @@
                             output.
                         </p>
                         <div>
-                            <form 
-                                action="{% url 'websit:newsletter' %}"
-                                method="post" class="subscription relative">
+                            <form action="{% url 'websit:newsletter' %}" method="post" class="subscription relative">
                                 {% csrf_token %}
                                 <div class="input-group d-flex flex-row">
                                     <input name="email" placeholder="Email Address" onfocus="this.placeholder = ''"
                                         onblur="this.placeholder = 'Email Address '" required="" type="email">
-                                    <button class="btn bb-btn" type="submit"><span class="lnr lnr-location"></span></button>
+                                    <button class="btn bb-btn" type="submit"><span
+                                            class="lnr lnr-location"></span></button>
                                 </div>
                                 <div class="mt-10 info"></div>
                             </form>
