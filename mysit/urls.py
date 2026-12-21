@@ -21,6 +21,7 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from websit.sitemaps import StaticViewSitemap
 from blog.sitemaps import BlogSitemap
+import debug_toolbar
 
 
 sitemaps ={
@@ -32,8 +33,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('websit.urls')),
     path('blog/',include('blog.urls')),
-
-    path('sitemap.xml',sitemap,{'sitemaps':sitemaps},name='django.contrib.sitemaps.views.sitemap')
+    path('accounts/',include('accounts.urls')),
+    path('sitemap.xml',sitemap,{'sitemaps':sitemaps},name='django.contrib.sitemaps.views.sitemap'),
+    path('robots.txt',include('robots.urls')),
+    path('summernote/',include('django_summernote.urls')),
+    path('captcha/', include('captcha.urls')),
+    path('captcha/', include('captcha.urls')),
+    path('__debug__/', include(debug_toolbar.urls)),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
